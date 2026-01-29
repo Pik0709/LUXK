@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luck Flash Cards</title>
+
+<style>
+  /* Peach Gradient Background */
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #FFDAB9, #FFE5B4);
+    font-family: Arial, sans-serif;
+  }
+
+  /* Card Style */
+  .card {
+    width: 300px;
+    height: 180px;
+    border-radius: 15px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s, background 0.5s;
+    text-align: center;
+    color: white;
+  }
+
+  /* Bottom effect text */
+  .effect {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    font-weight: normal;
+    opacity: 0.85;
+  }
+
+  /* Lucky card */
+  .lucky {
+    background: linear-gradient(135deg, #FFA500, #FFD580);
+    color: #222;
+  }
+
+  .lucky .effect {
+    color: #5a2e00;
+  }
+
+  /* Bad luck card */
+  .bad-luck {
+    background: linear-gradient(135deg, #555555, #222222);
+    color: #ffffff;
+  }
+
+  .bad-luck .effect {
+    color: #cccccc;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="luckCard">
+  Click Me!
+  <div class="effect"></div>
+</div>
+
+<script>
+  const card = document.getElementById('luckCard');
+  const effectText = card.querySelector('.effect');
+
+  // Customize lucky cards
+  const luckyCards = [
+    { title: "Mother follows healthy lifestyle", effect: "Move to the next stage" },
+    { title: "Perfect timing of ovulation", effect: "Move to the leading player's tile" },
+    { title: "Healthy & Motile Sperm", effect: "Ignore all punishments at one stage" },
+    { title: "Clear Fallopian Tube", effect: "You are immune to all consequences until next stage" },
+    { title: "Succesfull Implantation", effect: "Roll the dice,If you get 6 you win." },
+    { title: "Balanced Hormone", effect: "Everyone roll a dice,add all and move forward" },
+    { title: "Rapid fetal Growth", effect: "Move forward 7 steps" },
+    { title: "Effective uterine contraction", effect: "can rearrange player turns for all subsequent rounds" },
+    { title: "Correct fetal position", effect: "All dice rolls after this +2" },
+    { title: "Normal Hormonal Trigger", effect: "Move forward 6 steps" },
+  ];
+  
+
+  // Customize bad luck cards
+  const badLuckCards = [
+    { title: "Mother experiences severe stress,hormone level fluctuate", effect: "Back half of your progress" },
+    { title: "Poor nutrition during pregnancy", effect: "Roll the dice,If get less than 3 You are eliminated" },
+    { title: "Low sperm count", effect: "Lose your next reward card" },
+    { title: "The mother drank a lot of alcohol causing a miscarriage", effect: "Go to the starting point" },
+    { title: "Ovulation missed", effect: "If you're lead,move back 10 steps" },
+    { title: "Blocked Fallopian Tube", effect: "Everyone move forward 4 steps,You do the opposite" },
+    { title: "Hormonal Imbalance", effect: "Repeat your last punishment" },
+    { title: "Placental Insuffciency", effect: "Down one stage" },
+    { title: "Preterm complications", effect: "Swap place with the player in last place" },
+    { title: "Maternal stress", effect: "Get the punishment of players after you" },
+    { title: "Prolonged Labour", effect: "Swap place with the player behind you" },
+    { title: "Weak Uterine", effect: "The leading player gets an extra turn" },
+  ];
+
+  const allCards = [
+    ...luckyCards.map(c => ({ ...c, className: "lucky" })),
+    ...badLuckCards.map(c => ({ ...c, className: "bad-luck" }))
+  ];
+
+  card.addEventListener('click', () => {
+    const randomIndex = Math.floor(Math.random() * allCards.length);
+    const chosen = allCards[randomIndex];
+
+    card.className = "card " + chosen.className;
+    card.firstChild.textContent = chosen.title;
+    effectText.textContent = chosen.effect;
+
+    // Animation
+    card.style.transform = "scale(1.05)";
+    setTimeout(() => card.style.transform = "scale(1)", 200);
+  });
+</script>
+
+</body>
+</html>
